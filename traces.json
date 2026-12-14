@@ -1,0 +1,346 @@
+[
+  {
+    "case": "lost-reply",
+    "jobs": 1,
+    "wakes": 1,
+    "decision": "Human approval required",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Fault",
+        "Worker committed. Process stopped before returning the reply."
+      ],
+      [
+        "Restart",
+        "Reopened the journal and reused the original dispatch ID."
+      ],
+      [
+        "Worker",
+        "Recognised the original dispatch ID. Returned the existing proposal."
+      ],
+      [
+        "Lead",
+        "Recorded one request to resume the lead."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Reviewer",
+        "Verified the exact proposal. Zone unchanged. Replica limit respected."
+      ],
+      [
+        "Decision",
+        "Human approval required. No infrastructure changes executed."
+      ]
+    ]
+  },
+  {
+    "case": "unsafe-baseline",
+    "jobs": 2,
+    "wakes": 1,
+    "decision": "Duplicate work detected",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Fault",
+        "Worker committed. Process stopped before returning the reply."
+      ],
+      [
+        "Restart",
+        "Control experiment. Retried with a fresh ID."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Lead",
+        "Recorded one request to resume the lead."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Fixture",
+        "Simulated approval for this build."
+      ],
+      [
+        "Decision",
+        "Duplicate work detected. No infrastructure changes executed."
+      ]
+    ]
+  },
+  {
+    "case": "approved",
+    "jobs": 1,
+    "wakes": 1,
+    "decision": "Eligible in simulation",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Fault",
+        "Worker committed. Process stopped before returning the reply."
+      ],
+      [
+        "Restart",
+        "Reopened the journal and reused the original dispatch ID."
+      ],
+      [
+        "Worker",
+        "Recognised the original dispatch ID. Returned the existing proposal."
+      ],
+      [
+        "Lead",
+        "Recorded one request to resume the lead."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Fixture",
+        "Simulated approval for this build."
+      ],
+      [
+        "Reviewer",
+        "Verified the exact proposal. Zone unchanged. Replica limit respected."
+      ],
+      [
+        "Decision",
+        "Eligible in simulation. No infrastructure changes executed."
+      ]
+    ]
+  },
+  {
+    "case": "normal",
+    "jobs": 1,
+    "wakes": 1,
+    "decision": "Eligible in simulation",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Lead",
+        "Recorded one request to resume the lead."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Fixture",
+        "Simulated approval for this build."
+      ],
+      [
+        "Reviewer",
+        "Verified the exact proposal. Zone unchanged. Replica limit respected."
+      ],
+      [
+        "Decision",
+        "Eligible in simulation. No infrastructure changes executed."
+      ]
+    ]
+  },
+  {
+    "case": "stale",
+    "jobs": 1,
+    "wakes": 0,
+    "decision": "No current completion",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Fault",
+        "Delivered an obsolete revision twice."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Fixture",
+        "Simulated approval for this build."
+      ],
+      [
+        "Decision",
+        "No current completion. No infrastructure changes executed."
+      ]
+    ]
+  },
+  {
+    "case": "cancelled",
+    "jobs": 1,
+    "wakes": 0,
+    "decision": "No current completion",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Operator",
+        "Cancelled the task before the callback arrived."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Fixture",
+        "Simulated approval for this build."
+      ],
+      [
+        "Decision",
+        "No current completion. No infrastructure changes executed."
+      ]
+    ]
+  },
+  {
+    "case": "self-review",
+    "jobs": 1,
+    "wakes": 1,
+    "decision": "Independent review required",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Lead",
+        "Recorded one request to resume the lead."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Fixture",
+        "Simulated approval for this build."
+      ],
+      [
+        "Decision",
+        "Independent review required. No infrastructure changes executed."
+      ]
+    ]
+  },
+  {
+    "case": "wrong-build",
+    "jobs": 1,
+    "wakes": 1,
+    "decision": "Approval does not match",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Lead",
+        "Recorded one request to resume the lead."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Fixture",
+        "Simulated approval for another build."
+      ],
+      [
+        "Reviewer",
+        "Verified the exact proposal. Zone unchanged. Replica limit respected."
+      ],
+      [
+        "Decision",
+        "Approval does not match. No infrastructure changes executed."
+      ]
+    ]
+  },
+  {
+    "case": "failed-test",
+    "jobs": 1,
+    "wakes": 1,
+    "decision": "Regression check failed",
+    "events": [
+      [
+        "Lead",
+        "Recorded a bounded repair request for a simulated service."
+      ],
+      [
+        "Worker",
+        "Stored a proposed change from two replicas to three."
+      ],
+      [
+        "Lead",
+        "Recorded one request to resume the lead."
+      ],
+      [
+        "Lead",
+        "Ignored duplicate, cancelled or mismatched completion."
+      ],
+      [
+        "Fixture",
+        "Simulated approval for this build."
+      ],
+      [
+        "Decision",
+        "Regression check failed. No infrastructure changes executed."
+      ]
+    ]
+  }
+]
